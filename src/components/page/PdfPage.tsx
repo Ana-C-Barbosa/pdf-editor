@@ -51,7 +51,7 @@ export const PdfPage = ({
     else setHoveredAnnotationId(id);
   };
 
-  const renderAnnotations = (): ReactNode[] => {
+  const renderAnnotations = (): ReactNode[] | null => {
     if (!viewport) return null;
     const annotations = [];
     for (const annotation of pageAnnotations) {
@@ -62,7 +62,7 @@ export const PdfPage = ({
     return annotations;
   }
 
-  const renderToolbar = (): ReactNode => {
+  const renderToolbar = (): ReactNode | null => {
     if (!viewport) return null;
     return (
       <SelectionToolbar

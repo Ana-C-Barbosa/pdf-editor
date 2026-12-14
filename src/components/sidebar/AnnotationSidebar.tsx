@@ -5,7 +5,7 @@ import '@components/sidebar/AnnotationSidebar.css';
 
 type AnnotationSidebarProps = {
   annotations: PdfAnnotation[];
-  hoveredAnnotationId: string;
+  hoveredAnnotationId: string | null;
   onHoverAnnotation: (id: string) => void;
 };
 

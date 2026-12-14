@@ -11,7 +11,7 @@ import { useUpdateAnnotation } from "@hooks/useUpdateAnnotation";
 
 type AnnotationCardProps = {
   annotation: PdfAnnotation;
-  hoveredAnnotationId: string;
+  hoveredAnnotationId: string | null;
   onHoverAnnotation: (id: string) => void;
 };
 
@@ -27,7 +27,7 @@ export const AnnotationCard: React.FC<AnnotationCardProps> = ({
 
   const [textarea, setTextarea] = useState<string>('');
 
-  const isHovered = hoveredAnnotationId === annotation.id;
+  const isHovered = (hoveredAnnotationId !== null) && (hoveredAnnotationId === annotation.id);
 
   const top = Math.min(
     ...annotation.position.map((p) => p.y)

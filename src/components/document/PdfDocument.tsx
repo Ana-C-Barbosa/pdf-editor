@@ -18,7 +18,7 @@ const PdfDocument: React.FC<PdfDocumentProps> = ({
         return <PdfPage key={pageNumber} pdf={pdf} pageNumber={pageNumber} scale={scale} />;
     }
 
-    const renderDocument = (): ReactNode[] => {
+    const renderDocument = (): ReactNode[] | null => {
         if (!pdf.numPages) return null;
         const pages: ReactNode[] = [];
         for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
