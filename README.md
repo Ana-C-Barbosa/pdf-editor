@@ -184,13 +184,17 @@ Create a production build:
 npm run build
 ```
 
-### Keyboard Shortcuts
+## Keyboard Shortcuts
 
-The application supports keyboard shortcuts for common annotation actions.
+The application supports the following keyboard shortcuts for annotation actions:
 
-The shortcuts are handled through the useKeyboardCommand hook.
+| Action | Windows / Linux | macOS |
+|---|---|---|
+| Underline | `Ctrl + U` | `⌘ + U` |
+| Strikethrough | `Ctrl + Shift + X` | `⌘ + Shift + X` |
+| Highlight | `Ctrl + Shift + H` | `⌘ + Shift + H` |
 
-The exact shortcuts depend on the current implementation.
+**Note:** Keyboard shortcuts are disabled when the user is typing in a textarea.
 
 ### Future Improvements
 Potential improvements include:
@@ -204,3 +208,5 @@ Potential improvements include:
 * Search and filtering annotations.
 * Improved handling of overlapping sidebar cards.
 * Support for additional PDF annotation types.
+* Fully document everything.
+* Add unit tests and and-to-end tests to ensure the application has a high test coverage.

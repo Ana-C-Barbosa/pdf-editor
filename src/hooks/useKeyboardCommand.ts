@@ -44,11 +44,6 @@ export const useKeyboardCommand = ({
           if (event.shiftKey)
             type = AnnotationType.HIGHLIGHT;
           break;
-
-        case "m":
-          if (event.altKey)
-            type = AnnotationType.COMMENT ;
-          break;
       }
 
       if (!type) return;
