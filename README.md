@@ -2,6 +2,63 @@
 
 A PDF viewer and annotation application built with **React, TypeScript, and PDF.js**. It allows users to read PDF documents, select text, create annotations, review suggested changes, and manage annotations through an interactive sidebar.
 
+## How to Use
+
+### 1. Select Text
+
+- Click and drag over the PDF text you want to annotate.
+- A contextual selection toolbar will appear.
+- Choose the annotation action you want to perform.
+
+### 2. Create Annotations
+
+The application supports several annotation types:
+
+| Annotation | How to Use |
+|---|---|
+| Comment | Select text and choose the comment action to add a comment. |
+| Suggestion | Select text and propose a change. Suggestions require approval. |
+| Highlight | Select text and choose a highlight color. |
+| Underline | Select text and choose the underline action. |
+| Strikethrough | Select text and choose the strikethrough action. |
+
+### 3. Use Keyboard Shortcuts
+
+You can also create annotations using keyboard shortcuts:
+
+| Action | Windows / Linux | macOS |
+|---|---|---|
+| Underline | `Ctrl + U` | `⌘ + U` |
+| Strikethrough | `Ctrl + Shift + X` | `⌘ + Shift + X` |
+| Highlight | `Ctrl + Shift + H` | `⌘ + Shift + H` |
+
+### 4. Manage Annotations
+
+Use the annotation sidebar to review and manage your annotations.
+
+- Browse annotations associated with the document.
+- Hover over a card to highlight the associated text in the PDF.
+- Review annotation details and content.
+- Delete annotations when they are no longer needed.
+
+### 5. Review Suggestions
+
+Suggestions propose changes to selected document text and require approval.
+
+- Locate pending suggestions in the annotation sidebar.
+- Review the suggested changes.
+- Approve or reject suggestions according to your preference.
+
+### 6. Annotation Persistence
+
+Annotations are stored locally using IndexedDB.
+
+- Annotations persist across page reloads.
+- Annotation positions are stored using PDF page coordinates.
+- Multiple annotation positions are supported, including selections spanning multiple lines and pages.
+
+**Note:** Annotation storage is browser-local. Annotations are not automatically synchronized across devices or browsers.
+
 ## Features
 
 ### 1. PDF Viewer
@@ -164,8 +221,8 @@ Additional properties depend on the annotation type, such as comment content, hi
 
 Clone the repository:
 ```bash
-git clone <repository-url>
-cd <project-directory>
+git clone https://github.com/Ana-C-Barbosa/pdf-editor.git
+cd pdf-editor
 ```
 
 Install dependencies:
