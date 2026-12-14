@@ -1,7 +1,7 @@
 
 import * as pdfjsLib from "pdfjs-dist";
 
-const PDF_PATH = "/source-document.pdf";
+const PDF_PATH = "./source-document.pdf";
 
 export class PdfEngine {
 
