@@ -1,0 +1,206 @@
+# PDF Annotation Application
+
+A PDF viewer and annotation application built with **React, TypeScript, and PDF.js**. It allows users to read PDF documents, select text, create annotations, review suggested changes, and manage annotations through an interactive sidebar.
+
+## Features
+
+### 1. PDF Viewer
+
+- PDF rendering using PDF.js (`pdfjs-dist`).
+- Canvas-based page rendering with device pixel ratio support.
+- Text layer rendering for text selection and interaction.
+- Page zoom and scrolling.
+- Support for PDF page coordinates and viewport transformations.
+
+### 2. Annotations
+
+The application supports multiple annotation types:
+
+| Type | Description | Approval Required |
+|---|---|---|
+| Comment | Add comments to selected text. | No |
+| Suggestion | Propose changes to selected text. | Yes |
+| Highlight | Highlight selected text. | No |
+| Underline | Underline selected text. | No |
+| Strikethrough | Strike through selected text. | No |
+
+Highlights support multiple colors:
+
+- Yellow
+- Red
+- Green
+
+### 3. Annotation Management
+
+- Persistent annotation storage using IndexedDB.
+- Create and delete annotations.
+- Approve or reject suggestions.
+- Track annotation status and history.
+- Store annotation coordinates across multiple pages.
+- Support annotations spanning multiple text lines.
+
+### 4. Interactive Annotation Sidebar
+
+- Display annotation cards alongside the PDF.
+- Position cards relative to their corresponding PDF text.
+- Navigate to annotations by clicking their cards.
+- Highlight corresponding PDF text when hovering over a card.
+- Display annotation information, including timestamps and content.
+- Review pending suggestions.
+
+### 5. Selection Toolbar
+
+- Contextual toolbar displayed when selecting PDF text.
+- Create comments, highlights, underlines, and strikethroughs.
+- Select highlight colors.
+- Keyboard shortcuts for annotation actions.
+- Automatically hide the toolbar when scrolling.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | UI and component architecture |
+| TypeScript | Static typing |
+| Vite | Development server and build tooling |
+| PDF.js | PDF document rendering and text extraction |
+| IndexedDB | Local annotation persistence |
+| React Hooks | Encapsulated application logic and state management |
+
+## Architecture
+
+The application separates PDF rendering, annotation management, persistence, and UI interactions.
+
+### 1. PDF Rendering
+
+PDF.js is responsible for retrieving and rendering PDF pages.
+
+Each page consists of three visual layers:
+
+- **Canvas:** Displays the original PDF page.
+- **Annotation Layer:** Displays highlights, underlines, strikethroughs, and other visual annotations.
+- **Text Layer:** Provides selectable text and interaction with the PDF content.
+
+The `usePdfPage` hook encapsulates:
+
+- Page retrieval.
+- Viewport creation.
+- Canvas rendering.
+- Text layer rendering.
+- Resource cleanup.
+
+### 2. Annotation Creation
+
+The `useCreateAnnotation` hook encapsulates the annotation creation workflow.
+
+The process involves:
+
+1. Retrieving the current text selection.
+2. Extracting the selected text.
+3. Obtaining the selection rectangles.
+4. Converting browser coordinates into PDF coordinates.
+5. Creating the annotation.
+6. Persisting the annotation in IndexedDB.
+7. Updating the application state.
+
+Annotations store their positions as an array, allowing a selection to span multiple lines and pages.
+
+### 3. Annotation Persistence
+
+IndexedDB is used to persist annotations locally.
+
+Annotations are independent of the PDF rendering lifecycle and can be retrieved, created, updated, and deleted through dedicated hooks.
+
+Suggestions have an additional approval workflow because they propose changes to the document content.
+
+### 4. Annotation Interaction
+
+The annotation sidebar and annotation layer share selection state.
+
+This allows users to:
+
+- Hover over a sidebar card to highlight its corresponding PDF text.
+- Select an annotation card to navigate to its location.
+- Interact with annotations directly in the PDF.
+- Review and manage suggestions.
+
+## Data Model
+
+An annotation contains information about its type, selected text, content, status, and position.
+
+### Annotation Position
+
+A simplified position model:
+
+```ts
+type AnnotationPosition = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  pageNumber: number;
+};
+
+type PdfAnnotation = {
+  id: string;
+  type: AnnotationType;
+  selectedText: string;
+  position: AnnotationPosition[];
+  createdAt: number;
+  deletedAt?: number;
+};
+```
+
+Additional properties depend on the annotation type, such as comment content, highlight color, or suggested changes.
+
+## Getting Started
+
+### Requirements
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+```bash
+git clone <repository-url>
+cd <project-directory>
+```
+
+Install dependencies:
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+```bash
+npm run build
+```
+
+### Keyboard Shortcuts
+
+The application supports keyboard shortcuts for common annotation actions.
+
+The shortcuts are handled through the useKeyboardCommand hook.
+
+The exact shortcuts depend on the current implementation.
+
+### Future Improvements
+Potential improvements include:
+
+* Exporting annotated PDFs with annotations embedded in the document.
+* Importing and exporting annotation data
+* Synchronizing annotations across devices.
+* Collaborative annotation and real-time updates.
+* Annotation history and undo/redo.
+* Advanced suggestion workflows.
+* Search and filtering annotations.
+* Improved handling of overlapping sidebar cards.
+* Support for additional PDF annotation types.

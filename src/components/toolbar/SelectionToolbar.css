@@ -1,0 +1,86 @@
+
+.selection-toolbar {
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0px 5px;
+  background: #222;
+  color: white;
+  border-radius: 9px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  animation: toolbar-appear 120ms ease-out;
+}
+
+.selection-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.selection-toolbar button:hover {
+  background: #444;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background: #555;
+  margin: 0 3px;
+}
+
+.color-picker {
+  position: relative;
+}
+
+.highlight-colors {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  padding: 9px;
+  background: #222;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.selection-toolbar .color-option {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.color-option.red {
+  background-color: var(--red);
+}
+
+.color-option.green {
+  background-color: var(--green);
+}
+
+.color-option.yellow {
+  background-color: var(--yellow);
+}
+
+@keyframes toolbar-appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -90%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}

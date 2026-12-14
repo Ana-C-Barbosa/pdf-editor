@@ -1,0 +1,15 @@
+html {
+  overflow: hidden;
+  background: white;
+  font-family: sans-serif;
+
+  --red: #EF4444;
+  --yellow: #FACC15;
+  --green: #22C55E;
+  --blue: #3B82F6;
+}
+
+#root {
+  height: 100dvh;
+  width: 100dvw;
+}

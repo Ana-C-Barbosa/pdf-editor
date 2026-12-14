@@ -1,0 +1,58 @@
+.annotation-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.annotation {
+  position: absolute;
+}
+
+.annotation.underline {
+  border-bottom: solid 1px black;
+  text-decoration: underline;
+}
+
+.annotation.strikethrough::after {
+  position: absolute;
+  content: "";
+  height: 1px;
+  width: 100%;
+  background-color: black;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.annotation.highlight {
+  opacity: 0.4;
+}
+
+.annotation.highlight.red:not(.hovered) {
+  background-color: var(--red);
+}
+
+.annotation.highlight.yellow:not(.hovered) {
+  background-color: var(--yellow);
+}
+
+.annotation.highlight.green:not(.hovered) {
+  background-color: var(--green);
+}
+
+.annotation.hovered {
+  background-color: var(--blue);
+  opacity: 0.2;
+}
+
+.approved-suggestion {
+  background-color: white;
+  color: black;
+  font-size: 12px
+}
+
+.approved-suggestion.hovered {
+  background-color: rgb(205 224 255);
+  opacity: 1;
+}
