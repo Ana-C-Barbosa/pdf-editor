@@ -8,6 +8,7 @@ export default defineConfig({
     react(),
     svgr(),
   ],
+  base: '/pdf-editor/',
   resolve: {
     alias: {
       "@assets": path.resolve(import.meta.dirname, "./src/assets"),
