@@ -5,7 +5,7 @@ import "@components/annotation/AnnotationLayer.css";
 
 type AnnotationLayerProps = {
   annotation: PdfAnnotation;
-  hoveredAnnotationId: string;
+  hoveredAnnotationId: string | null;
   onHoverAnnotation: (id: string) => void;
 }
 
@@ -17,7 +17,7 @@ export const AnnotationLayer: React.FC<AnnotationLayerProps> = ({
 
   if (!annotation.position.length) return null;
 
-  const isHovered = hoveredAnnotationId === annotation.id;
+  const isHovered = (hoveredAnnotationId !== null) && (hoveredAnnotationId === annotation.id);
   const isApprovedSuggestion = annotation.type === AnnotationType.SUGGESTION && annotation.status === AnnotationStatus.APPROVED;
 
   const renderText = () => {
